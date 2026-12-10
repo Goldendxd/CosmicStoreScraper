@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Scrapy cache and logs
+.scrapy/
+*.log
+
+# Build and test artifacts
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environment and editor files
+.env
+.vscode/
+.idea/
