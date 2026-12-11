@@ -14,6 +14,18 @@ NEWSPIDER_MODULE = "CosmicScraper.spiders"
 
 ADDONS = {}
 
+USER_AGENT_FILE = "headers.txt"
+
+DOWNLOADER_MIDDLEWARES = {
+    "scrapy.downloadermiddlewares.useragent.UserAgentMiddleware": None,
+    "CosmicScraper.middlewares.RandomUserAgentMiddleware": 400,
+}
+
+ITEM_PIPELINES = {
+    "CosmicScraper.pipelines.CleanProductPipeline": 300,
+    "CosmicScraper.pipelines.DuplicatePipeline": 400,
+}
+
 
 # Crawl responsibly by identifying yourself (and your website) on the user-agent
 #USER_AGENT = "CosmicScraper (+http://www.yourdomain.com)"

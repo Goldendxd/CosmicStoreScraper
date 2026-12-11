@@ -1,13 +1,9 @@
 # CosmicStoreScraper
 
-A Scrapy project for building a Cosmic Store scraper. The project scaffold is
-in the `CosmicScraper/` directory; add spiders under
-`CosmicScraper/CosmicScraper/spiders/`.
+A small Scrapy spider that scrapes every product from
+[cosmiccomputing.com.np](https://cosmiccomputing.com.np/shop).
 
 ## Setup
-
-From the repository root, create and activate a virtual environment, then
-install the project dependencies:
 
 ```powershell
 py -m venv .venv
@@ -15,19 +11,42 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## Add and run a spider
-
-Change to the Scrapy project directory and generate a spider. Replace
-`example.com` with the target domain when you create your own spider:
+## Run
 
 ```powershell
 cd CosmicScraper
-scrapy genspider cosmic_store example.com
-scrapy crawl cosmic_store
+scrapy crawl CosmicSpider -O products.json
 ```
 
-To export scraped items to a JSON file:
+Result: `CosmicScraper/products.json` (all 1279 products).
 
-```powershell
-scrapy crawl cosmic_store -O output.json
+## How it works
+
+1. The spider starts on `/shop` and reads every product card link.
+2. It follows the `Load more` button (`/shop/page/2`, `/shop/page/3`, ...) until the last page.
+3. For each product it opens the product page and reads the `Product` JSON-LD block
+   (name, price, currency, stock, description, image).
+4. `CleanProductPipeline` tidies the text and price.
+5. `DuplicatePipeline` drops repeated URLs.
+6. Scrapy writes everything to `products.json`.
+
+`headers.txt` holds the User-Agent list; `RandomUserAgentMiddleware` picks a random one per request.
+
+## Fields
+
+`name`, `price`, `currency`, `in_stock`, `description`, `image`, `url`
+
+## Project layout
+
+```text
+CosmicScraper/
+├── scrapy.cfg
+└── CosmicScraper/
+    ├── headers.txt
+    ├── items.py
+    ├── middlewares.py
+    ├── pipelines.py
+    ├── settings.py
+    └── spiders/
+        └── CosmicSpider.py
 ```

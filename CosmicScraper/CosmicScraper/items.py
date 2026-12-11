@@ -1,13 +1,11 @@
-# Define here the models for your scraped items
-#
-# See documentation in:
-# https://docs.scrapy.org/en/latest/topics/items.html
-
-from dataclasses import dataclass
+import scrapy
 
 
-@dataclass
-class CosmicscraperItem:
-    # define the fields for your item here like:
-    # name: str | None = None
-    pass
+class ProductItem(scrapy.Item):
+    name = scrapy.Field()
+    price = scrapy.Field()
+    currency = scrapy.Field()
+    in_stock = scrapy.Field()
+    description = scrapy.Field()
+    image = scrapy.Field()
+    url = scrapy.Field()
